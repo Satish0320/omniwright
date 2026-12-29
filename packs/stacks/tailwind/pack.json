@@ -1,0 +1,12 @@
+{
+  "title": "Tailwind CSS",
+  "detect": [
+    "npm:tailwindcss"
+  ],
+  "needs_version": {
+    "npm:tailwindcss": 3
+  },
+  "words": [
+    "tailwind"
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "title": "Google Cloud",
+  "detect": [
+    "cloud:gcp",
+    "npm:@google-cloud/storage",
+    "py:google-cloud-storage",
+    "npm:firebase",
+    "npm:firebase-admin"
+  ],
+  "words": [
+    "google-cloud",
+    "gcp",
+    "firebase"
+  ]
+}

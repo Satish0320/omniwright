@@ -1,0 +1,12 @@
+{
+  "title": "Angular",
+  "detect": [
+    "npm:@angular/core"
+  ],
+  "needs_version": {
+    "npm:@angular/core": "15"
+  },
+  "words": [
+    "angular"
+  ]
+}

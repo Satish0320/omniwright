@@ -1,0 +1,20 @@
+{
+  "title": "Healthcare",
+  "detect": [
+    "npm:fhir",
+    "py:fhir.resources",
+    "npm:fhirclient",
+    "py:fhirclient"
+  ],
+  "words": [
+    "health",
+    "healthcare",
+    "hospital",
+    "patient",
+    "patients",
+    "medical",
+    "clinic",
+    "doctor",
+    "telemedicine"
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "title": "Offline use, camera, QR codes, hardware",
+  "detect": [
+    "npm:workbox-window",
+    "npm:vite-plugin-pwa",
+    "npm:next-pwa",
+    "npm:@serwist/next",
+    "npm:html5-qrcode"
+  ],
+  "words": [
+    "offline",
+    "pwa",
+    "installable",
+    "qr",
+    "qr-code",
+    "barcode",
+    "scanner",
+    "camera",
+    "bluetooth",
+    "nfc",
+    "printer"
+  ]
+}

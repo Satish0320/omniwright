@@ -1,0 +1,24 @@
+{
+  "title": "Admin panels, charts and tables",
+  "detect": [
+    "npm:react-admin",
+    "npm:@refinedev/core",
+    "npm:recharts",
+    "npm:chart.js",
+    "npm:echarts",
+    "npm:d3",
+    "npm:@tanstack/react-table",
+    "npm:ag-grid-community"
+  ],
+  "words": [
+    "admin",
+    "admin-panel",
+    "back-office",
+    "dashboard",
+    "dashboards",
+    "chart",
+    "charts",
+    "data-table",
+    "reports"
+  ]
+}

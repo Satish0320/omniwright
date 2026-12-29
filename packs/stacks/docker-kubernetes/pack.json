@@ -1,0 +1,11 @@
+{
+  "title": "Docker and Kubernetes",
+  "detect": [
+    "file:docker"
+  ],
+  "words": [
+    "docker",
+    "kubernetes",
+    "helm"
+  ]
+}

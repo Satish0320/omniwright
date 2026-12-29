@@ -1,0 +1,12 @@
+{
+  "title": "Astro",
+  "detect": [
+    "npm:astro"
+  ],
+  "needs_version": {
+    "npm:astro": 4
+  },
+  "words": [
+    "astro"
+  ]
+}

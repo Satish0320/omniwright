@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Interface motion without a library</title>
+<!-- Omniwright example. Copy the part you need, then use the project's own colours, type and names. -->
+<style>
+:root {
+  --out: cubic-bezier(.23, 1, .32, 1);
+  --in-out: cubic-bezier(.77, 0, .175, 1);
+  --drawer: cubic-bezier(.32, .72, 0, 1);
+  --fast: 160ms; --normal: 220ms; --slow: 320ms;
+  --ink: #17211b; --paper: #f3f6f2; --line: #cfd8cf; --main: #1d6b45;
+  color-scheme: light;
+}
+* { box-sizing: border-box }
+body { margin: 0; font: 1rem/1.55 system-ui, sans-serif; color: var(--ink); background: var(--paper) }
+main { max-width: 44rem; margin: auto; padding: 2rem 1.25rem 8rem; display: grid; gap: 2.5rem }
+h1 { font-size: 1.75rem; line-height: 1.2; margin: 0 } h2 { font-size: 1.05rem; margin: 0 0 .75rem }
+button { font: inherit; color: inherit }
+
+/* 1. Press: the control answers at once */
+.btn { min-height: 44px; padding: .5rem 1.1rem; border: 1px solid var(--line); border-radius: 8px; background: #fff; cursor: pointer; transition: transform var(--fast) var(--out), background-color var(--fast) }
+.btn:active { transform: scale(.97) }
+.btn.main { background: var(--main); border-color: var(--main); color: #fff }
+@media (hover: hover) and (pointer: fine) { .btn:hover { background: #e8eee8 } .btn.main:hover { background: #175838 } }
+:focus-visible { outline: 3px solid #0b63ce; outline-offset: 2px }
+
+/* 2. Menu: native popover. It grows out of its button */
+.menu-box { position: relative; display: inline-block }
+/* An open popover lies above the page, so it does not follow its parent. The script puts it under the button. */
+.menu { position: absolute; inset: auto; margin: 0; padding: .35rem; border: 1px solid var(--line); border-radius: 10px; background: #fff; min-width: 12rem; transform-origin: top left;
+  opacity: 0; transform: scale(.96); transition: opacity var(--fast) var(--out), transform var(--fast) var(--out), overlay var(--fast) allow-discrete, display var(--fast) allow-discrete }
+.menu:popover-open { opacity: 1; transform: none }
+@starting-style { .menu:popover-open { opacity: 0; transform: scale(.96) } }
+.menu button { display: block; width: 100%; min-height: 40px; text-align: left; border: 0; background: none; border-radius: 6px; padding: .4rem .7rem; cursor: pointer }
+.menu button:hover, .menu button:focus-visible { background: #e8eee8 }
+
+/* 3. Dialog and drawer: native dialog, so focus and Escape work */
+dialog { border: 0; padding: 0; color: inherit; opacity: 0; transition: opacity var(--normal) var(--out), transform var(--normal) var(--out), overlay var(--normal) allow-discrete, display var(--normal) allow-discrete }
+dialog[open] { opacity: 1; transform: none }
+dialog::backdrop { background: rgb(10 20 14 / 0); transition: background-color var(--normal), overlay var(--normal) allow-discrete, display var(--normal) allow-discrete }
+dialog[open]::backdrop { background: rgb(10 20 14 / .45) }
+.modal { border-radius: 14px; width: min(28rem, calc(100vw - 2rem)); transform: scale(.97) }
+.drawer { position: fixed; inset: auto 0 0; width: 100%; max-width: 100%; border-radius: 16px 16px 0 0; opacity: 1; transform: translateY(100%); transition-duration: 420ms; transition-timing-function: var(--drawer) }
+@starting-style {
+  .modal[open] { opacity: 0; transform: scale(.97) }
+  .drawer[open] { transform: translateY(100%) }
+  dialog[open]::backdrop { background: rgb(10 20 14 / 0) }
+}
+.pad { padding: 1.5rem }
+
+/* 4. Accordion: grid rows from 0 to 1. No measuring */
+details { border-bottom: 1px solid var(--line) }
+.acc button { width: 100%; min-height: 48px; display: flex; justify-content: space-between; align-items: center; background: none; border: 0; border-bottom: 1px solid var(--line); cursor: pointer; text-align: left; padding: .25rem 0 }
+.acc button span { transition: transform var(--normal) var(--out) }
+.acc button[aria-expanded=true] span { transform: rotate(45deg) }
+.fold { display: grid; grid-template-rows: 0fr; visibility: hidden; transition: grid-template-rows var(--normal) var(--out), visibility var(--normal) }
+.fold.open { grid-template-rows: 1fr; visibility: visible }
+.fold > div { overflow: hidden } .fold p { margin: .75rem 0 1rem }
+
+/* 5. Tabs: one marker moves */
+.tabs { position: relative; display: inline-flex; border-bottom: 1px solid var(--line) }
+.tabs button { min-height: 44px; padding: 0 1rem; background: none; border: 0; cursor: pointer }
+.tabs button[aria-selected=true] { color: var(--main); font-weight: 600 }
+.mark { position: absolute; left: 0; bottom: -1px; width: 100px; height: 3px; background: var(--main); transform-origin: left; transition: transform var(--normal) var(--in-out) }
+
+/* 6. Toast */
+#toasts { position: fixed; right: 1rem; bottom: 1rem; display: grid; gap: .5rem }
+.toast { background: var(--ink); color: #fff; padding: .75rem 1rem; border-radius: 8px; transition: opacity var(--slow) var(--out), transform var(--slow) var(--out) }
+@starting-style { .toast { opacity: 0; transform: translateY(100%) } }
+.toast.out { opacity: 0; transform: translateY(40%) }
+
+/* 7. A list changes its order: view transitions */
+.cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: .6rem; padding: 0; margin: .75rem 0 0; list-style: none }
+.cards li { padding: 1.4rem .75rem; background: #fff; border: 1px solid var(--line); border-radius: 10px; text-align: center }
+::view-transition-group(*) { animation-duration: 320ms; animation-timing-function: cubic-bezier(.77, 0, .175, 1) }
+
+/* Reduced motion: fades stay, movement goes */
+@media (prefers-reduced-motion: reduce) {
+  .btn, .menu, .modal, .toast, .acc button span { transition-property: opacity, overlay, display, background-color }
+  .btn:active, .menu, .modal, .toast, .toast.out { transform: none }
+  .drawer { opacity: 0; transform: none; transition-property: opacity, overlay, display; transition-duration: var(--normal) }
+  .drawer[open] { opacity: 1 }
+  .fold, .mark { transition: none }
+  @starting-style { .menu:popover-open, .modal[open], .toast, .drawer[open] { transform: none; opacity: 0 } }
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important }
+}
+</style>
+</head>
+<body>
+<main>
+  <h1>Interface motion without a library</h1>
+
+  <section><h2>Menu</h2>
+    <div class="menu-box"><button class="btn" popovertarget="m1" id="menuBtn">Sort by</button>
+      <div class="menu" popover id="m1"><button>Newest</button><button>Price</button><button>Name</button></div></div>
+  </section>
+
+  <section><h2>Dialog and drawer</h2>
+    <button class="btn main" data-open="dlg">Open dialog</button> <button class="btn" data-open="drw" id="drawerBtn">Open drawer</button>
+  </section>
+
+  <section class="acc"><h2>Accordion</h2>
+    <button aria-expanded="false" aria-controls="f1" id="accBtn">How long does delivery take?<span aria-hidden="true">+</span></button>
+    <div class="fold" id="f1"><div><p>Two to four working days. You get a message when it leaves.</p></div></div>
+    <button aria-expanded="false" aria-controls="f2">Can I send it back?<span aria-hidden="true">+</span></button>
+    <div class="fold" id="f2"><div><p>Yes, within 30 days.</p></div></div>
+  </section>
+
+  <section><h2>Tabs</h2>
+    <div class="tabs" role="tablist" aria-label="Plan">
+      <button role="tab" id="t0" aria-controls="p0" aria-selected="true">Month</button><button role="tab" id="t1" aria-controls="p1" aria-selected="false" tabindex="-1">Year</button><button role="tab" id="t2" aria-controls="p2" aria-selected="false" tabindex="-1">Once</button>
+      <div class="mark" aria-hidden="true"></div>
+    </div>
+    <div role="tabpanel" id="p0" aria-labelledby="t0"><p>Pay each month.</p></div><div role="tabpanel" id="p1" aria-labelledby="t1" hidden><p>Pay each year.</p></div><div role="tabpanel" id="p2" aria-labelledby="t2" hidden><p>Pay once.</p></div>
+  </section>
+
+  <section><h2>Toast and list</h2>
+    <button class="btn" id="save">Save</button> <button class="btn" id="mix">Change order</button>
+    <ul class="cards"><li>One</li><li>Two</li><li>Three</li><li>Four</li><li>Five</li><li>Six</li></ul>
+  </section>
+</main>
+
+<dialog class="modal" id="dlg" aria-labelledby="dt"><div class="pad"><h2 id="dt">Delete this list?</h2><p>This can not be undone.</p><button class="btn main" data-close>Delete</button> <button class="btn" data-close autofocus>Keep it</button></div></dialog>
+<dialog class="drawer" id="drw" aria-labelledby="rt"><div class="pad"><h2 id="rt">Filters</h2><p>Pull-to-close needs the gestures skill.</p><button class="btn main" data-close>Show results</button></div></dialog>
+<div id="toasts" role="status"></div>
+
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+
+for (const b of $$('[popovertarget]')) $('#' + b.getAttribute('popovertarget')).addEventListener('beforetoggle', (e) => {
+  const r = b.getBoundingClientRect();
+  e.target.style.left = Math.max(8, Math.min(r.left, innerWidth - 208)) + scrollX + 'px';
+  e.target.style.top = r.bottom + 6 + scrollY + 'px';
+});
+
+for (const b of $$('[data-open]')) b.onclick = () => $('#' + b.dataset.open).showModal();
+for (const d of $$('dialog')) d.addEventListener('click', (e) => { if (e.target === d || e.target.closest('[data-close]')) d.close(); });
+
+for (const b of $$('.acc button')) b.onclick = () => {
+  const open = b.getAttribute('aria-expanded') !== 'true';
+  b.setAttribute('aria-expanded', open);
+  $('#' + b.getAttribute('aria-controls')).classList.toggle('open', open);
+};
+
+const tabs = $$('[role=tab]'), mark = $('.mark');
+function pick(i, focus) {
+  tabs.forEach((t, n) => { t.setAttribute('aria-selected', n === i); t.tabIndex = n === i ? 0 : -1; $('#p' + n).hidden = n !== i; });
+  const t = tabs[i];
+  mark.style.transform = `translateX(${t.offsetLeft}px) scaleX(${t.offsetWidth / 100})`;
+  if (focus) t.focus();
+}
+tabs.forEach((t, i) => { t.onclick = () => pick(i); t.onkeydown = (e) => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (d) pick((i + d + tabs.length) % tabs.length, true); }; });
+document.fonts.ready.then(() => { mark.style.transition = 'none'; pick(0); requestAnimationFrame(() => mark.style.transition = ''); });
+
+$('#save').onclick = () => {
+  const t = document.createElement('div');
+  t.className = 'toast'; t.textContent = 'Saved'; $('#toasts').append(t);
+  setTimeout(() => { t.classList.add('out'); setTimeout(() => t.remove(), 400); }, 3000);
+};
+
+const list = $('.cards');
+$$('li', list).forEach((li, i) => li.style.viewTransitionName = 'card-' + i);
+$('#mix').onclick = () => {
+  const change = () => list.append(...$$('li', list).sort(() => Math.random() - .5));
+  document.startViewTransition ? document.startViewTransition(change) : change();
+};
+</script>
+</body>
+</html>

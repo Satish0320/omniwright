@@ -1,0 +1,10 @@
+{
+  "title": "Android with Kotlin",
+  "detect": [
+    "jvm:android"
+  ],
+  "words": [
+    "android",
+    "kotlin"
+  ]
+}

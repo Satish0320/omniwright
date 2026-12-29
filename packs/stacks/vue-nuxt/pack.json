@@ -1,0 +1,14 @@
+{
+  "title": "Vue and Nuxt",
+  "detect": [
+    "npm:vue",
+    "npm:nuxt"
+  ],
+  "needs_version": {
+    "npm:vue": "3"
+  },
+  "words": [
+    "vue",
+    "nuxt"
+  ]
+}

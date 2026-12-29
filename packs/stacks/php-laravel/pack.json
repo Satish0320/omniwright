@@ -1,0 +1,13 @@
+{
+  "title": "PHP and Laravel",
+  "detect": [
+    "php:laravel/framework"
+  ],
+  "needs_version": {
+    "php:laravel/framework": "9"
+  },
+  "words": [
+    "php",
+    "laravel"
+  ]
+}

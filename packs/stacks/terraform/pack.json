@@ -1,0 +1,9 @@
+{
+  "title": "Terraform and OpenTofu",
+  "detect": [
+    "file:terraform"
+  ],
+  "words": [
+    "terraform"
+  ]
+}

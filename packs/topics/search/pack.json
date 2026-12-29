@@ -1,0 +1,20 @@
+{
+  "title": "Search engines, AI answers, local and shop SEO",
+  "detect": [
+    "file:website"
+  ],
+  "words": [
+    "seo",
+    "aeo",
+    "geo",
+    "google-search",
+    "search-engine",
+    "ranking",
+    "sitemap",
+    "ai-overviews",
+    "structured-data",
+    "schema.org",
+    "backlinks",
+    "link-preview"
+  ]
+}

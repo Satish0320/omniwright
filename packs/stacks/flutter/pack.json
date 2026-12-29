@@ -1,0 +1,9 @@
+{
+  "title": "Flutter",
+  "detect": [
+    "dart:flutter"
+  ],
+  "words": [
+    "flutter"
+  ]
+}

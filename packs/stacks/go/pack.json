@@ -1,0 +1,9 @@
+{
+  "title": "Go",
+  "detect": [
+    "go:go"
+  ],
+  "words": [
+    "golang"
+  ]
+}

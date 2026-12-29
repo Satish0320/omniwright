@@ -1,0 +1,22 @@
+{
+  "title": "Content systems for editors",
+  "detect": [
+    "npm:@sanity/client",
+    "npm:next-sanity",
+    "npm:contentful",
+    "npm:@strapi/strapi",
+    "npm:payload",
+    "npm:@directus/sdk",
+    "npm:@storyblok/react"
+  ],
+  "words": [
+    "cms",
+    "blog",
+    "headless-cms",
+    "sanity",
+    "contentful",
+    "strapi",
+    "editors",
+    "articles"
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "title": "MongoDB",
+  "detect": [
+    "db:mongo",
+    "npm:mongodb",
+    "npm:mongoose",
+    "py:pymongo",
+    "py:motor"
+  ],
+  "words": [
+    "mongodb",
+    "mongo"
+  ]
+}

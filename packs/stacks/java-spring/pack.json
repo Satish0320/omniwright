@@ -1,0 +1,13 @@
+{
+  "title": "Java and Spring Boot",
+  "detect": [
+    "jvm:spring"
+  ],
+  "needs_version": {
+    "jvm:spring": "2"
+  },
+  "words": [
+    "java",
+    "spring"
+  ]
+}

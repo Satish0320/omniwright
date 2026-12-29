@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3D scene with scroll and pointer</title>
+<!-- Omniwright example. In a real project install three with the package manager instead of the import map. -->
+<style>
+* { box-sizing: border-box }
+body { margin: 0; background: #e9e4da; color: #221d16; font: 1.0625rem/1.6 system-ui, sans-serif }
+#stage { position: fixed; inset: 0; z-index: -1 } #stage canvas { display: block; width: 100%; height: 100%; opacity: 0; transition: opacity .6s }
+#stage.ready canvas { opacity: 1 }
+/* Shown until 3D is ready, and when there is no 3D at all */
+#still { position: absolute; inset: 0; background: radial-gradient(circle at 68% 48%, #c9743f 0 9%, #a4552a 14%, transparent 15%) } #stage.ready #still { opacity: 0; transition: opacity .6s }
+section { min-height: 100svh; display: grid; align-items: center; padding: 0 max(1.25rem, 8vw) } section > div { max-width: 26rem }
+h1, h2 { font-size: clamp(2rem, 6vw, 4rem); line-height: 1.05; margin: 0 0 .75rem }
+@media (max-width: 45rem) { section { align-items: end; padding-bottom: 8vh } section > div { background: rgb(233 228 218 / .82); padding: 1rem; border-radius: 6px } }
+@media (prefers-reduced-motion: reduce) { #stage canvas, #stage.ready #still { transition: none } }
+</style>
+<script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.188.0/examples/jsm/" } }</script>
+</head>
+<body>
+<div id="stage" aria-hidden="true"><div id="still"></div></div>
+<main>
+  <section><div><h1>Turned by hand</h1><p>One lump of clay, one wheel, eleven minutes.</p></div></section>
+  <section><div><h2>Every ring is a fingerprint</h2><p>Scroll slowly. The light shows the grooves.</p></div></section>
+  <section><div><h2>Fired at 1240 degrees</h2><p>The colour comes from iron in the clay.</p></div></section>
+</main>
+<script type="module">
+import * as THREE from 'three';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
+const stage = document.getElementById('stage'), calm = matchMedia('(prefers-reduced-motion: reduce)');
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+
+function start() {
+  const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' });
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  stage.append(renderer.domElement);
+
+  const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(32, 1, 0.1, 40);
+  const pmrem = new THREE.PMREMGenerator(renderer), room = new RoomEnvironment();
+  scene.environment = pmrem.fromScene(room, 0.04).texture;
+  scene.environmentIntensity = 0.55;
+  pmrem.dispose();
+  const sun = new THREE.DirectionalLight('#ffd9ad', 3.2);
+  sun.position.set(-3, 3.5, 2);
+  scene.add(sun);
+
+  // A vase from code: a line turned around an axis, with small grooves.
+  const points = [];
+  for (let i = 0; i <= 160; i++) {
+    const t = i / 160, body = 0.42 + 0.62 * Math.sin(Math.PI * Math.pow(t, 0.8)) * (1 - 0.35 * t);
+    points.push(new THREE.Vector2(body + Math.sin(t * 150) * 0.008, t * 2.5 - 1.25));
+  }
+  const shape = new THREE.LatheGeometry(points, 96);
+  const clay = new THREE.MeshStandardMaterial({ color: '#b8622f', roughness: 0.62, side: THREE.DoubleSide });
+  const vase = new THREE.Mesh(shape, clay);
+  scene.add(vase);
+
+  // State: goals come from outside, values follow softly.
+  const goal = { p: 0, x: 0, y: 0 }, now = { p: 0, x: 0, y: 0 };
+  let last = 0, dirty = true, quality = 1.5, slow = 0, frames = 0, measured = 0, wide = true;
+  const cold = new THREE.Color('#b8622f'), hot = new THREE.Color('#d9421a');
+
+  const readScroll = () => { goal.p = clamp(scrollY / Math.max(1, document.documentElement.scrollHeight - innerHeight)); dirty = true; };
+  const readPointer = (e) => { if (e.pointerType === 'mouse') { goal.x = e.clientX / innerWidth - 0.5; goal.y = e.clientY / innerHeight - 0.5; dirty = true; } };
+  addEventListener('scroll', readScroll, { passive: true });
+  addEventListener('pointermove', readPointer, { passive: true });
+
+  const size = new ResizeObserver(() => {
+    const w = stage.clientWidth, h = stage.clientHeight;
+    wide = w > h;
+    renderer.setPixelRatio(Math.min(devicePixelRatio, quality));
+    renderer.setSize(w, h, false);
+    camera.aspect = w / h;
+    camera.updateProjectionMatrix();
+    dirty = true;
+  });
+  size.observe(stage);
+
+  function frame(ms) {
+    const dt = Math.min((ms - last) / 1000 || 0.016, 0.05);
+    // Step quality down when frames are slow. Never jump back up and down.
+    frames++; if (ms - last > 26) slow++;
+    if (ms - measured > 1000) { if (dirty && slow / frames > 0.4 && quality > 0.75) { quality -= 0.25; renderer.setPixelRatio(Math.min(devicePixelRatio, quality)); renderer.setSize(stage.clientWidth, stage.clientHeight, false); } measured = ms; frames = slow = 0; }
+    last = ms;
+    let rest = 0;
+    for (const k of ['p', 'x', 'y']) {
+      const g = calm.matches && k !== 'p' ? 0 : goal[k];
+      now[k] = calm.matches ? g : now[k] + (g - now[k]) * (1 - Math.exp(-6 * dt));
+      rest += Math.abs(g - now[k]);
+    }
+    if (!dirty && rest < 0.0005) return; // nothing changed: draw nothing
+    dirty = rest >= 0.0005;
+    vase.rotation.y = now.p * 5 + now.x * 0.6;
+    vase.position.x = wide ? 0.95 : 0;
+    vase.position.y = wide ? 0 : 0.55;
+    clay.color.lerpColors(cold, hot, clamp((now.p - 0.6) / 0.4));
+    clay.emissive.set('#ff3b00').multiplyScalar(clamp((now.p - 0.7) / 0.3) * 0.25);
+    const near = Math.sin(now.p * Math.PI);
+    camera.position.set(now.x * 0.7, 0.35 + near * 0.55 - now.y * 0.4, (wide ? 6.6 : 8.8) - near * 1.2);
+    camera.lookAt(wide ? 0.35 : 0, near * 0.25, 0);
+    renderer.render(scene, camera);
+  }
+
+  function stop(lost) {
+    renderer.setAnimationLoop(null);
+    size.disconnect();
+    removeEventListener('scroll', readScroll); removeEventListener('pointermove', readPointer);
+    shape.dispose(); clay.dispose(); scene.environment.dispose(); room.dispose?.(); renderer.dispose();
+    renderer.domElement.remove(); stage.classList.remove('ready');
+    if (!lost) renderer.forceContextLoss();
+  }
+  renderer.domElement.addEventListener('webglcontextlost', (e) => { e.preventDefault(); stop(true); });
+
+  readScroll();
+  renderer.compileAsync(scene, camera).then(() => { renderer.setAnimationLoop(frame); stage.classList.add('ready'); });
+  return stop;
+}
+
+let stop;
+try { stop = start(); } catch { /* no WebGL: the still picture stays */ }
+window.stopScene = () => stop?.(); // call this when the part leaves the page
+</script>
+</body>
+</html>

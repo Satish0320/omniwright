@@ -1,0 +1,30 @@
+{
+  "title": "AI features and assistants",
+  "detect": [
+    "npm:openai",
+    "npm:@anthropic-ai/sdk",
+    "npm:ai",
+    "npm:langchain",
+    "npm:@langchain/core",
+    "npm:@google/genai",
+    "py:openai",
+    "py:anthropic",
+    "py:langchain",
+    "py:llama-index",
+    "py:google-genai"
+  ],
+  "words": [
+    "ai-feature",
+    "ai-chat",
+    "chatbot",
+    "assistant",
+    "llm",
+    "openai",
+    "claude",
+    "gemini",
+    "rag",
+    "embeddings",
+    "mcp",
+    "ai-agent"
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "title": "Analytics, experiments, landing pages, app stores",
+  "detect": [
+    "npm:posthog-js",
+    "npm:@vercel/analytics",
+    "npm:mixpanel-browser"
+  ],
+  "words": [
+    "analytics",
+    "tracking",
+    "conversion",
+    "a/b-test",
+    "ab-test",
+    "landing-page",
+    "funnel",
+    "app-store-page",
+    "marketing",
+    "campaign"
+  ]
+}

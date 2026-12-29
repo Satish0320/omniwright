@@ -1,0 +1,15 @@
+{
+  "title": "Enterprise software",
+  "detect": [
+    "npm:@node-saml/passport-saml",
+    "npm:passport-saml",
+    "npm:openid-client",
+    "py:python3-saml"
+  ],
+  "words": [
+    "enterprise",
+    "sso",
+    "saml",
+    "scim"
+  ]
+}

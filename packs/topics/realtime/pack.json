@@ -1,0 +1,25 @@
+{
+  "title": "Live updates, chat between people, calls",
+  "detect": [
+    "npm:socket.io",
+    "npm:ws",
+    "npm:pusher",
+    "npm:ably",
+    "npm:livekit-client",
+    "npm:yjs"
+  ],
+  "words": [
+    "real-time",
+    "realtime",
+    "live-updates",
+    "websocket",
+    "websockets",
+    "chat",
+    "messaging",
+    "video-call",
+    "video-calls",
+    "voice-call",
+    "livestream",
+    "presence"
+  ]
+}

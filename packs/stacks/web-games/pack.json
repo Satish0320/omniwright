@@ -1,0 +1,15 @@
+{
+  "title": "Browser games",
+  "detect": [
+    "npm:phaser",
+    "npm:pixi.js",
+    "npm:@babylonjs/core",
+    "npm:kaplay"
+  ],
+  "words": [
+    "browser-game",
+    "game",
+    "games",
+    "phaser"
+  ]
+}

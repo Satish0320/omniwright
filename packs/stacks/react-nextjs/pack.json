@@ -1,0 +1,15 @@
+{
+  "title": "React and Next.js",
+  "detect": [
+    "npm:react",
+    "npm:next"
+  ],
+  "needs_version": {
+    "npm:react": "16.8"
+  },
+  "words": [
+    "react",
+    "next.js",
+    "nextjs"
+  ]
+}

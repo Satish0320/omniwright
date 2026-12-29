@@ -1,0 +1,28 @@
+{
+  "title": "Safe releases, monitoring, load, cost, domains",
+  "detect": [
+    "npm:@opentelemetry/api",
+    "py:opentelemetry-api",
+    "npm:launchdarkly-node-server-sdk",
+    "npm:unleash-client"
+  ],
+  "words": [
+    "canary",
+    "blue-green",
+    "feature-flag",
+    "feature-flags",
+    "zero-downtime",
+    "monitoring",
+    "observability",
+    "opentelemetry",
+    "load-test",
+    "load-testing",
+    "cloud-cost",
+    "sbom",
+    "domain",
+    "dns",
+    "hosting",
+    "go-live",
+    "launch"
+  ]
+}

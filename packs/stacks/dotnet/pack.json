@@ -1,0 +1,15 @@
+{
+  "title": "C# and ASP.NET Core",
+  "detect": [
+    "net:dotnet"
+  ],
+  "needs_version": {
+    "net:dotnet": "6"
+  },
+  "words": [
+    ".net",
+    "dotnet",
+    "c#",
+    "asp.net"
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "title": "Animation: open and close, scroll, gestures, checking",
+  "detect": [
+    "npm:motion",
+    "npm:framer-motion",
+    "npm:lenis",
+    "npm:@formkit/auto-animate",
+    "npm:lottie-web",
+    "npm:@lottiefiles/dotlottie-web"
+  ],
+  "words": [
+    "animation",
+    "animate",
+    "animated",
+    "animations",
+    "motion",
+    "transition",
+    "transitions",
+    "parallax",
+    "scroll-animation",
+    "hover-effect",
+    "micro-interaction",
+    "lottie",
+    "smooth-scroll",
+    "page-transition"
+  ]
+}

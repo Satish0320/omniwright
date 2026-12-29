@@ -1,0 +1,13 @@
+{
+  "title": "Ruby on Rails",
+  "detect": [
+    "rb:rails"
+  ],
+  "needs_version": {
+    "rb:rails": "6"
+  },
+  "words": [
+    "rails",
+    "ruby"
+  ]
+}

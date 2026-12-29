@@ -1,0 +1,9 @@
+{
+  "title": "Rust",
+  "detect": [
+    "file:rust"
+  ],
+  "words": [
+    "rust"
+  ]
+}

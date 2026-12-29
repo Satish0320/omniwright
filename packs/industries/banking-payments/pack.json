@@ -1,0 +1,20 @@
+{
+  "title": "Banking, payments and fintech",
+  "detect": [
+    "npm:stripe",
+    "py:stripe",
+    "npm:razorpay",
+    "py:razorpay"
+  ],
+  "words": [
+    "bank",
+    "banking",
+    "fintech",
+    "wallet",
+    "ledger",
+    "lending",
+    "loan",
+    "loans",
+    "kyc"
+  ]
+}

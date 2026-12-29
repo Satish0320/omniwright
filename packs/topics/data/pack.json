@@ -1,0 +1,21 @@
+{
+  "title": "Pipelines, large databases, moving data",
+  "detect": [
+    "py:apache-airflow",
+    "py:dbt-core",
+    "py:pandas",
+    "py:pyspark"
+  ],
+  "words": [
+    "etl",
+    "data-pipeline",
+    "data-warehouse",
+    "bigquery",
+    "snowflake",
+    "sharding",
+    "partitioning",
+    "data-migration",
+    "migrate-data",
+    "big-data"
+  ]
+}

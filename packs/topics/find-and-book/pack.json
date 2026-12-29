@@ -1,0 +1,31 @@
+{
+  "title": "Search inside the product, maps, bookings",
+  "detect": [
+    "npm:@elastic/elasticsearch",
+    "npm:meilisearch",
+    "npm:typesense",
+    "npm:algoliasearch",
+    "npm:leaflet",
+    "npm:mapbox-gl",
+    "npm:maplibre-gl",
+    "npm:@googlemaps/js-api-loader",
+    "npm:@fullcalendar/core"
+  ],
+  "words": [
+    "product-search",
+    "autocomplete",
+    "elasticsearch",
+    "map",
+    "maps",
+    "store-finder",
+    "location",
+    "geolocation",
+    "booking",
+    "bookings",
+    "appointment",
+    "appointments",
+    "reservation",
+    "reservations",
+    "calendar"
+  ]
+}

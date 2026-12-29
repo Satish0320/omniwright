@@ -1,0 +1,31 @@
+{
+  "title": "Login, passkeys, teams and roles",
+  "detect": [
+    "npm:next-auth",
+    "npm:better-auth",
+    "npm:@clerk/nextjs",
+    "npm:@auth0/nextjs-auth0",
+    "npm:passport",
+    "npm:@simplewebauthn/server",
+    "py:django-allauth"
+  ],
+  "words": [
+    "login",
+    "log-in",
+    "sign-up",
+    "signup",
+    "register",
+    "registration",
+    "password",
+    "passkey",
+    "passkeys",
+    "account",
+    "accounts",
+    "oauth",
+    "2fa",
+    "roles",
+    "permissions",
+    "invite",
+    "multi-tenant"
+  ]
+}

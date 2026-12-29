@@ -1,0 +1,26 @@
+{
+  "title": "Accessibility, web speed, layouts, browser tests",
+  "detect": [
+    "npm:@playwright/test",
+    "npm:cypress",
+    "npm:next",
+    "npm:nuxt",
+    "npm:astro",
+    "npm:@sveltejs/kit",
+    "file:website"
+  ],
+  "words": [
+    "accessibility",
+    "accessible",
+    "wcag",
+    "core-web-vitals",
+    "lighthouse",
+    "responsive",
+    "playwright",
+    "cypress",
+    "slow-website",
+    "page-speed",
+    "website",
+    "landing-page"
+  ]
+}

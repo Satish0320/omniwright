@@ -1,0 +1,12 @@
+{
+  "title": "GSAP: timelines, ScrollTrigger, text and SVG",
+  "detect": [
+    "npm:gsap",
+    "npm:@gsap/react"
+  ],
+  "words": [
+    "gsap",
+    "scrolltrigger",
+    "splittext"
+  ]
+}

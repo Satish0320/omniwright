@@ -1,0 +1,14 @@
+{
+  "title": "MySQL and MariaDB",
+  "detect": [
+    "db:mysql",
+    "npm:mysql2",
+    "npm:mysql",
+    "py:mysqlclient",
+    "py:pymysql"
+  ],
+  "words": [
+    "mysql",
+    "mariadb"
+  ]
+}

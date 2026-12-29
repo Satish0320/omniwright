@@ -1,0 +1,28 @@
+{
+  "title": "Payments and subscriptions",
+  "detect": [
+    "npm:stripe",
+    "py:stripe",
+    "npm:@stripe/stripe-js",
+    "npm:razorpay",
+    "py:razorpay",
+    "npm:@paddle/paddle-js",
+    "npm:@paypal/react-paypal-js"
+  ],
+  "words": [
+    "payment",
+    "payments",
+    "pay",
+    "checkout",
+    "stripe",
+    "razorpay",
+    "paypal",
+    "upi",
+    "subscription",
+    "subscriptions",
+    "billing",
+    "refund",
+    "refunds",
+    "pricing-plans"
+  ]
+}

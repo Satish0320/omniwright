@@ -1,0 +1,14 @@
+{
+  "title": "Python: Django, FastAPI, Flask",
+  "detect": [
+    "py:django",
+    "py:fastapi",
+    "py:flask"
+  ],
+  "words": [
+    "python",
+    "django",
+    "fastapi",
+    "flask"
+  ]
+}

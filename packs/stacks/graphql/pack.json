@@ -1,0 +1,14 @@
+{
+  "title": "GraphQL",
+  "detect": [
+    "file:graphql",
+    "npm:graphql",
+    "npm:@apollo/server",
+    "npm:@apollo/client",
+    "py:strawberry-graphql",
+    "py:graphene"
+  ],
+  "words": [
+    "graphql"
+  ]
+}

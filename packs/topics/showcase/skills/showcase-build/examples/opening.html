@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Night Ferry</title>
+<meta name="description" content="Example of a showcase page: one idea, one timeline, three quality levels.">
+<!-- Omniwright example. The idea: the last ferry crosses a bay, and scrolling is the crossing. Use the structure, not the look. -->
+<style>
+:root { --ink: #f6ead2; --night: #0c1a2b; --lamp: #ffb454 }
+* { box-sizing: border-box }
+body { margin: 0; background: var(--night); color: var(--ink); font: 1.0625rem/1.6 Georgia, 'Times New Roman', serif }
+#world { position: fixed; inset: 0; z-index: -1; background: linear-gradient(#0c1a2b 0 46%, #15314a 46% 47%, #0a1624 47%) }
+#world canvas { display: block; width: 100%; height: 100% }
+#world::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgb(8 16 27 / .55), transparent 60%) }
+.part { min-height: 150svh; padding: 0 max(1.25rem, 7vw) } .part > div { position: sticky; top: 0; min-height: 100svh; display: grid; align-content: center; max-width: 34rem }
+.part:last-of-type { min-height: 100svh }
+h1 { font-size: clamp(3.25rem, 13vw, 10rem); line-height: .9; letter-spacing: -.035em; margin: 0 0 .22em; font-weight: 400 }
+h2 { font-size: clamp(2rem, 6vw, 4.25rem); line-height: 1.02; letter-spacing: -.02em; margin: 0 0 .75rem; font-weight: 400 }
+p { margin: 0; max-width: 28rem }
+main { text-shadow: 0 1px 18px rgb(8 16 27 / .95), 0 0 3px rgb(8 16 27 / .8) } .go { text-shadow: none }
+.bar { position: fixed; inset: 0 0 auto; display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: .75rem max(1.25rem, 3vw); z-index: 1; font-size: 1rem }
+.bar a, .bar button, .go { color: inherit; font: inherit; background: none; border: 0; min-height: 44px; min-width: 44px; display: inline-flex; align-items: center; cursor: pointer; text-decoration: underline; text-underline-offset: .25em }
+.go { margin-top: 1.25rem; padding: 0 1.4rem; background: var(--lamp); color: #1b1206; text-decoration: none; justify-self: start; transition: transform .16s cubic-bezier(.23, 1, .32, 1) } .go:active { transform: scale(.97) }
+:focus-visible { outline: 3px solid var(--lamp); outline-offset: 3px }
+/* The opening only moves what is already readable. It never hides the title. */
+@media (prefers-reduced-motion: no-preference) {
+  h1 span { display: inline-block; animation: sway 1.4s cubic-bezier(.23, 1, .32, 1) both } h1 span + span { animation-delay: .09s }
+  @keyframes sway { from { transform: translateY(.18em) rotate(2deg) } }
+}
+</style>
+<script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.module.js" } }</script>
+</head>
+<body>
+<div id="world" aria-hidden="true"></div>
+<nav class="bar" aria-label="Page"><a href="#book">Timetable</a><button id="sound" aria-pressed="false">Sound: off</button></nav>
+<main>
+  <section class="part"><div><h1><span>Night</span> <span>Ferry</span></h1><p>The last boat leaves at 23:40. Scroll to cross.</p></div></section>
+  <section class="part"><div><h2>Behind you, the city</h2><p>Forty minutes without a signal. Most people stop talking after ten.</p></div></section>
+  <section class="part"><div><h2>Then only the lamp</h2><p>It has burned every night since 1931.</p></div></section>
+  <section class="part" id="book"><div><h2>The other side</h2><p>Runs all year, in all weather that allows it.</p><a class="go" href="#book">See the timetable</a></div></section>
+</main>
+
+<script type="module">
+const world = document.getElementById('world'), calm = matchMedia('(prefers-reduced-motion: reduce)');
+const clamp = (v) => Math.min(1, Math.max(0, v)), part = (p, a, b) => clamp((p - a) / (b - a)), soft = (t) => t * t * (3 - 2 * t);
+
+// One state for picture and sound.
+const state = { goal: 0, p: 0, level: matchMedia('(pointer: coarse)').matches ? 0 : 1 };
+const read = () => { state.goal = clamp(scrollY / Math.max(1, document.documentElement.scrollHeight - innerHeight)); };
+addEventListener('scroll', read, { passive: true }); read();
+
+// ---- sound: made in the browser, off until asked -------------------------
+let audio;
+const button = document.getElementById('sound');
+button.onclick = async () => {
+  if (!audio) {
+    const ctx = new AudioContext(), n = ctx.sampleRate * 4, buf = ctx.createBuffer(1, n, ctx.sampleRate), d = buf.getChannelData(0);
+    let v = 0; for (let i = 0; i < n; i++) { v = v * .985 + (Math.random() * 2 - 1) * .08; d[i] = v; }
+    for (let i = 0; i < 4000; i++) d[i] = d[i] * i / 4000 + d[n - 4000 + i] * (1 - i / 4000);
+    const src = new AudioBufferSourceNode(ctx, { buffer: buf, loop: true, loopEnd: (n - 4000) / ctx.sampleRate });
+    const low = new BiquadFilterNode(ctx, { frequency: 500 }), vol = new GainNode(ctx, { gain: 0 });
+    src.connect(low).connect(vol).connect(ctx.destination); src.start();
+    audio = { ctx, low, vol, on: false };
+  }
+  audio.on = !audio.on;
+  await audio.ctx.resume();
+  audio.vol.gain.setTargetAtTime(audio.on ? .35 : 0, audio.ctx.currentTime, .3);
+  button.setAttribute('aria-pressed', audio.on); button.textContent = 'Sound: ' + (audio.on ? 'on' : 'off');
+};
+document.addEventListener('visibilitychange', () => { if (audio) document.hidden ? audio.ctx.suspend() : audio.on && audio.ctx.resume(); });
+
+// ---- picture -------------------------------------------------------------
+async function start() {
+  if (navigator.connection?.saveData) return;
+  const THREE = await import('three');
+  const renderer = new THREE.WebGLRenderer({ antialias: state.level > 0, powerPreference: 'high-performance' });
+  const LEVELS = [{ ratio: 1, grid: 90, lights: 60 }, { ratio: 1.5, grid: 150, lights: 140 }, { ratio: 2, grid: 220, lights: 220 }];
+  const L = LEVELS[state.level];
+  let ratio = L.ratio;
+  const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(38, 1, .1, 120);
+  const dark = new THREE.Color('#0c1a2b'), dawn = new THREE.Color('#5c4a55');
+  scene.fog = new THREE.Fog('#0c1a2b', 12, 70); scene.background = dark.clone();
+
+  // Water: waves in the vertex shader, one lamp reflection in the fragment shader.
+  const uniforms = { time: { value: 0 }, sky: { value: dark.clone() }, lamp: { value: new THREE.Vector3(0, 2.1, -30) }, eye: { value: new THREE.Vector3() }, glow: { value: 1 } };
+  const water = new THREE.Mesh(new THREE.PlaneGeometry(120, 120, L.grid, L.grid).rotateX(-Math.PI / 2), new THREE.ShaderMaterial({
+    uniforms,
+    vertexShader: `uniform float time; varying vec3 vPos; varying vec3 vN;
+      vec3 wave(vec2 p, vec2 d, float len, float h, float sp){ float k=6.2832/len, a=k*dot(d,p)+time*sp; return vec3(-d.x*k*h*cos(a), h*sin(a), -d.y*k*h*cos(a)); }
+      void main(){ vec3 p=(modelMatrix*vec4(position,1.)).xyz; vec3 a=wave(p.xz,vec2(.8,.6),7.,.13,.9)+wave(p.xz,vec2(-.4,.92),3.7,.06,1.4)+wave(p.xz,vec2(.98,-.2),1.7,.022,2.1);
+        p.y+=a.y; vPos=p; vN=normalize(vec3(a.x,1.,a.z)); gl_Position=projectionMatrix*viewMatrix*vec4(p,1.); }`,
+    fragmentShader: `uniform vec3 sky, lamp, eye; uniform float glow, time; varying vec3 vPos; varying vec3 vN;
+      void main(){ vec3 v=normalize(eye-vPos), n=normalize(vN+vec3(sin(vPos.x*9.+time*2.)*.03,0.,sin(vPos.z*11.-time*1.7)*.03));
+        float f=.04+.96*pow(1.-max(dot(n,v),0.),5.); vec3 l=normalize(lamp-vPos); float s=pow(max(dot(reflect(-l,n),v),0.),90.);
+        vec3 c=mix(sky*.22,sky*1.25,f)+vec3(1.,.62,.26)*s*2.6*glow; float d=smoothstep(12.,62.,distance(eye,vPos)); gl_FragColor=vec4(mix(c,sky,d),1.); 
+        #include <colorspace_fragment>
+      }`,
+  }));
+  scene.add(water);
+
+  // City behind: lights as points. Ferry lamp in front: one soft disc, drawn by code.
+  const rnd = (() => { let s = 7; return () => (s = (s * 16807) % 2147483647) / 2147483647; })();
+  const dot = document.createElement('canvas'); dot.width = dot.height = 64;
+  const g = dot.getContext('2d'), grad = g.createRadialGradient(32, 32, 0, 32, 32, 32);
+  grad.addColorStop(0, '#fff'); grad.addColorStop(.25, 'rgba(255,255,255,.55)'); grad.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = grad; g.fillRect(0, 0, 64, 64);
+  const map = new THREE.CanvasTexture(dot);
+  const pos = [], col = [], c = new THREE.Color();
+  for (let i = 0; i < L.lights; i++) { const x = (rnd() - .5) * 60; pos.push(x, .3 + rnd() ** 2 * (5 - Math.abs(x) * .1), -46 - rnd() * 6); c.set(['#ffcf8a', '#ffe9c4', '#ff9d5c', '#bcd7ff'][Math.floor(rnd() * 4)]); col.push(c.r, c.g, c.b); }
+  const cityShape = new THREE.BufferGeometry(); cityShape.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); cityShape.setAttribute('color', new THREE.Float32BufferAttribute(col, 3));
+  const cityLook = new THREE.PointsMaterial({ map, size: .9, vertexColors: true, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, fog: false });
+  scene.add(new THREE.Points(cityShape, cityLook));
+  const halo = new THREE.Sprite(new THREE.SpriteMaterial({ map, color: '#ffb454', transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, fog: false }));
+  const core = new THREE.Mesh(new THREE.SphereGeometry(.13, 16, 12), new THREE.MeshBasicMaterial({ color: '#fff1d0', fog: false }));
+  scene.add(halo, core);
+
+  const resize = () => { renderer.setPixelRatio(Math.min(devicePixelRatio, ratio)); renderer.setSize(world.clientWidth, world.clientHeight, false); camera.aspect = world.clientWidth / world.clientHeight; camera.fov = camera.aspect < 1 ? 52 : 38; camera.updateProjectionMatrix(); };
+  new ResizeObserver(resize).observe(world); resize();
+
+  let last = 0, slow = 0, count = 0, mark = 0, clock = 0;
+  function frame(ms) {
+    const dt = Math.min((ms - last) / 1000 || .016, .05); count++; if (ms - last > 26) slow++; last = ms;
+    if (ms - mark > 1500) { if (slow / count > .4 && ratio > .6) { ratio -= .2; resize(); } mark = ms; slow = count = 0; }
+    const still = calm.matches;
+    state.p = still ? state.goal : state.p + (state.goal - state.p) * (1 - Math.exp(-4 * dt));
+    if (!still) clock += dt;
+    const p = state.p, out = soft(part(p, .15, .5)), near = soft(part(p, .45, .85)), morning = soft(part(p, .78, 1));
+    uniforms.time.value = clock;
+    uniforms.sky.value.lerpColors(dark, dawn, morning); scene.background.copy(uniforms.sky.value); scene.fog.color.copy(uniforms.sky.value);
+    cityLook.opacity = 1 - out;
+    const rock = still ? 0 : Math.sin(clock * .7) * .012;
+    camera.position.set(1.5 - near * 2.5, 1.7 + rock * 6, 8 - p * 10); camera.rotation.set(-.05 + rock, near * -.12, rock * .8);
+    const lampX = camera.aspect < 1 ? 1.2 - near * .8 : 9 - near * 6.2, lampZ = -30 + near * 20;
+    core.position.set(lampX, 1.9 + rock * 3, lampZ); halo.position.copy(core.position); halo.scale.setScalar((3.2 + near * 1.8) * (1 - morning * .5));
+    halo.material.opacity = .25 + .75 * part(p, .1, .4) * (1 - morning * .6); uniforms.glow.value = halo.material.opacity;
+    uniforms.lamp.value.copy(core.position); uniforms.eye.value.copy(camera.position);
+    if (audio?.on) audio.low.frequency.setTargetAtTime(350 + near * 900, audio.ctx.currentTime, .4);
+    renderer.render(scene, camera);
+  }
+  renderer.domElement.addEventListener('webglcontextlost', (e) => { e.preventDefault(); renderer.setAnimationLoop(null); renderer.domElement.remove(); });
+  await renderer.compileAsync(scene, camera);
+  world.append(renderer.domElement); resize();
+  const run = () => renderer.setAnimationLoop(calm.matches || document.hidden ? null : frame);
+  document.addEventListener('visibilitychange', run); calm.addEventListener('change', () => { run(); frame(performance.now()); });
+  addEventListener('scroll', () => { if (calm.matches) requestAnimationFrame(frame); }, { passive: true });
+  run(); frame(performance.now());
+}
+start().catch(() => { /* no 3D: the painted background and the whole text stay */ });
+</script>
+</body>
+</html>

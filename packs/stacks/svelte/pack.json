@@ -1,0 +1,14 @@
+{
+  "title": "Svelte and SvelteKit",
+  "detect": [
+    "npm:svelte",
+    "npm:@sveltejs/kit"
+  ],
+  "needs_version": {
+    "npm:svelte": 4
+  },
+  "words": [
+    "svelte",
+    "sveltekit"
+  ]
+}

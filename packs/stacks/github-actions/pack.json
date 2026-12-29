@@ -1,0 +1,9 @@
+{
+  "title": "GitHub Actions",
+  "detect": [
+    "file:github-actions"
+  ],
+  "words": [
+    "github-actions"
+  ]
+}

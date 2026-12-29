@@ -1,0 +1,24 @@
+{
+  "title": "Rate limits, queues, microservices",
+  "detect": [
+    "npm:bullmq",
+    "npm:kafkajs",
+    "npm:amqplib",
+    "py:celery",
+    "npm:@nestjs/microservices"
+  ],
+  "words": [
+    "rate-limit",
+    "rate-limiting",
+    "queue",
+    "queues",
+    "background-job",
+    "cron",
+    "scheduled-job",
+    "kafka",
+    "microservice",
+    "microservices",
+    "event-driven",
+    "high-traffic"
+  ]
+}

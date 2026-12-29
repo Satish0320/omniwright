@@ -1,0 +1,18 @@
+{
+  "title": "PostgreSQL",
+  "detect": [
+    "db:postgres",
+    "npm:pg",
+    "npm:postgres",
+    "npm:@supabase/supabase-js",
+    "py:psycopg2",
+    "py:psycopg2-binary",
+    "py:psycopg",
+    "py:asyncpg"
+  ],
+  "words": [
+    "postgres",
+    "postgresql",
+    "supabase"
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "title": "Redis",
+  "detect": [
+    "db:redis",
+    "npm:redis",
+    "npm:ioredis",
+    "npm:bullmq",
+    "py:redis",
+    "py:celery"
+  ],
+  "words": [
+    "redis"
+  ]
+}

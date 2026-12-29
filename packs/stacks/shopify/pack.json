@@ -1,0 +1,12 @@
+{
+  "title": "Shopify themes and apps",
+  "detect": [
+    "file:shopify-theme",
+    "npm:@shopify/shopify-api",
+    "npm:@shopify/hydrogen",
+    "npm:@shopify/shopify-app-remix"
+  ],
+  "words": [
+    "shopify"
+  ]
+}

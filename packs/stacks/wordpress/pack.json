@@ -1,0 +1,13 @@
+{
+  "title": "WordPress and WooCommerce",
+  "detect": [
+    "file:wordpress",
+    "php:woocommerce/woocommerce"
+  ],
+  "words": [
+    "wordpress",
+    "woocommerce",
+    "elementor",
+    "gutenberg"
+  ]
+}

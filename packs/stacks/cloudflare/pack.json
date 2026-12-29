@@ -1,0 +1,10 @@
+{
+  "title": "Cloudflare Workers and storage",
+  "detect": [
+    "file:cloudflare",
+    "npm:wrangler"
+  ],
+  "words": [
+    "cloudflare"
+  ]
+}

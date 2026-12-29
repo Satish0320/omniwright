@@ -1,0 +1,19 @@
+{
+  "title": "Upgrading old code, several packages in one repository",
+  "detect": [
+    "npm:turbo",
+    "npm:nx",
+    "file:monorepo"
+  ],
+  "words": [
+    "upgrade",
+    "legacy",
+    "modernise",
+    "modernize",
+    "outdated",
+    "jquery",
+    "rewrite",
+    "monorepo",
+    "end-of-life"
+  ]
+}

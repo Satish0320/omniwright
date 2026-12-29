@@ -1,0 +1,11 @@
+{
+  "title": "Microsoft Azure",
+  "detect": [
+    "cloud:azure",
+    "npm:@azure/identity",
+    "py:azure-identity"
+  ],
+  "words": [
+    "azure"
+  ]
+}

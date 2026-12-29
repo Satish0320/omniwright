@@ -1,0 +1,23 @@
+{
+  "title": "Several languages and countries",
+  "detect": [
+    "npm:i18next",
+    "npm:react-intl",
+    "npm:next-intl",
+    "npm:vue-i18n",
+    "npm:react-i18next"
+  ],
+  "words": [
+    "multilingual",
+    "multi-language",
+    "languages",
+    "translation",
+    "translations",
+    "i18n",
+    "localization",
+    "localisation",
+    "right-to-left",
+    "arabic",
+    "hindi"
+  ]
+}

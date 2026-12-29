@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+.DS_Store
+# Personal to one computer
+project/local.json
+project/.lock
+project/installed.json
+project/points.json
+*.before-omniwright

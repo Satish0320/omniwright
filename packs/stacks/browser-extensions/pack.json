@@ -1,0 +1,12 @@
+{
+  "title": "Browser extensions",
+  "detect": [
+    "file:browser-extension",
+    "npm:wxt",
+    "npm:plasmo"
+  ],
+  "words": [
+    "browser-extension",
+    "chrome-extension"
+  ]
+}

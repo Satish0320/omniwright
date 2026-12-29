@@ -1,0 +1,21 @@
+{
+  "title": "3D in the browser: Three.js and React Three Fiber",
+  "detect": [
+    "npm:three",
+    "npm:@react-three/fiber",
+    "npm:@react-three/drei"
+  ],
+  "words": [
+    "3d",
+    "three.js",
+    "threejs",
+    "webgl",
+    "webgpu",
+    "shader",
+    "glb",
+    "gltf",
+    "product-viewer",
+    "3d-model",
+    "react-three-fiber"
+  ]
+}

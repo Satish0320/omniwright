@@ -1,0 +1,17 @@
+{
+  "title": "Node.js and TypeScript servers",
+  "detect": [
+    "npm:express",
+    "npm:fastify",
+    "npm:@nestjs/core",
+    "npm:koa",
+    "npm:hono"
+  ],
+  "words": [
+    "node",
+    "node.js",
+    "typescript",
+    "express",
+    "nestjs"
+  ]
+}

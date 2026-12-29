@@ -1,0 +1,27 @@
+{
+  "title": "Uploads, pictures, video, PDF and Excel",
+  "detect": [
+    "npm:sharp",
+    "npm:multer",
+    "npm:pdfkit",
+    "npm:exceljs",
+    "npm:puppeteer",
+    "py:pillow",
+    "py:reportlab",
+    "py:openpyxl"
+  ],
+  "words": [
+    "upload",
+    "uploads",
+    "file-upload",
+    "gallery",
+    "pdf",
+    "excel",
+    "csv",
+    "export",
+    "import",
+    "invoice-pdf",
+    "video-player",
+    "photos"
+  ]
+}

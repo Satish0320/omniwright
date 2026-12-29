@@ -1,0 +1,14 @@
+{
+  "title": "Desktop programs: Electron and Tauri",
+  "detect": [
+    "npm:electron",
+    "npm:@tauri-apps/api",
+    "file:tauri"
+  ],
+  "words": [
+    "desktop-app",
+    "desktop-program",
+    "electron",
+    "tauri"
+  ]
+}

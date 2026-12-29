@@ -1,0 +1,31 @@
+{
+  "title": "Notifications, e-mail, SMS and chat bots",
+  "detect": [
+    "npm:nodemailer",
+    "npm:resend",
+    "npm:@sendgrid/mail",
+    "npm:web-push",
+    "npm:firebase-admin",
+    "npm:twilio",
+    "npm:telegraf",
+    "npm:@slack/bolt",
+    "npm:discord.js",
+    "py:python-telegram-bot",
+    "py:twilio"
+  ],
+  "words": [
+    "notification",
+    "notifications",
+    "push-notification",
+    "newsletter",
+    "email-sending",
+    "sms",
+    "whatsapp",
+    "telegram",
+    "slack-bot",
+    "discord",
+    "bot",
+    "reminder",
+    "reminders"
+  ]
+}

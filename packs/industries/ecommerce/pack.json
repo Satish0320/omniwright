@@ -1,0 +1,18 @@
+{
+  "title": "Online shops and marketplaces",
+  "detect": [
+    "npm:@shopify/shopify-api",
+    "npm:@shopify/hydrogen",
+    "npm:@medusajs/medusa",
+    "php:woocommerce/woocommerce"
+  ],
+  "words": [
+    "shop",
+    "online-shop",
+    "online-store",
+    "e-commerce",
+    "ecommerce",
+    "cart",
+    "marketplace"
+  ]
+}

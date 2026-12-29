@@ -1,0 +1,15 @@
+{
+  "title": "Amazon Web Services",
+  "detect": [
+    "cloud:aws",
+    "npm:aws-sdk",
+    "npm:@aws-sdk/client-s3",
+    "py:boto3",
+    "npm:aws-cdk-lib"
+  ],
+  "words": [
+    "aws",
+    "lambda",
+    "s3"
+  ]
+}

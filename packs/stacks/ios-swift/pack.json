@@ -1,0 +1,12 @@
+{
+  "title": "iOS with Swift",
+  "detect": [
+    "swift:swift"
+  ],
+  "words": [
+    "ios",
+    "swift",
+    "swiftui",
+    "iphone-app"
+  ]
+}
